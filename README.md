@@ -36,12 +36,12 @@ flowchart LR
 ## Quickstart
 
 ```bash
-git clone <your-repo-url> && cd arabic-rag
+git clone https://github.com/navami-cmd/dawi-rag.git && cd dawi-rag
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dense,api,llm,dev]"      # use ".[api,dev]" for a light, BM25-only setup
 
 make ingest        # build the index (downloads the embedding model the first time)
-make serve         # API on http://localhost:8000  (docs at /docs)
+make serve         # chat UI at http://localhost:8000  (API docs at /docs)
 make eval          # compare bm25 / dense / hybrid
 make test
 ```

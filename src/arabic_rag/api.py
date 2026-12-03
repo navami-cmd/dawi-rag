@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from .pipeline import MODES, RAGPipeline
@@ -30,6 +31,10 @@ def create_app() -> FastAPI:
         state.clear()
 
     app = FastAPI(title="Arabic RAG Assistant", version="0.1.0", lifespan=lifespan)
+
+    @app.get("/", include_in_schema=False)
+    def ui():
+        return FileResponse(Path(__file__).parent / "static" / "index.html")
 
     @app.get("/health")
     def health():
