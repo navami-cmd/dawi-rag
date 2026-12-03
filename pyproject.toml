@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-rag"
+version = "0.1.0"
+description = "Hybrid (BM25 + dense) RAG assistant for Arabic/English documents, with evaluation and MLOps deployment."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dense = ["sentence-transformers>=3.0", "faiss-cpu>=1.8"]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=8.0", "httpx>=0.27", "fastapi>=0.110", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
